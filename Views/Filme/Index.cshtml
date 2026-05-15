@@ -1,0 +1,49 @@
+@using Filmes_MVC.Models
+@model List<Filmes_MVC.Models.Filme>
+
+
+<body>
+    <h1>Filmes</h1>
+    <p>Total de Filmes: @ViewBag.TotalFilmes</p>
+
+    <a asp-controller="Filme" asp-action="Cadastro" >Novo Filme</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Titulo</th>
+                <th>Sinopse</th>
+                <th>Ano</th>
+                <th>Nota</th>
+                <th>Comentario</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @* <tr>
+                <td>A Origem</td>
+                <td>Em um mundo onde é possível entrar nos sonhos, um ladrão busca plantar uma ideia na mente de um herdeiro para recuperar sua vida.</td>
+                <td>2010</td>
+                <td>9.2</td>
+                <td>Um quebra-cabeça narrativo impecável que desafia a percepção de realidade. Nolan em seu auge</td>
+                <td>
+                    <button>Excluir</button>
+                </td>
+            </tr> *@
+            @foreach (Filme f in Model){
+            <tr>
+                <td>@f.Titulo</td>
+                <td>@f.Sinopse</td>
+                <td>@f.Ano</td>
+                <td>@f.Nota</td>
+                <td>@f.Comentario</td>
+                <td>
+                    <button>Excluir</button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+
+</body>
